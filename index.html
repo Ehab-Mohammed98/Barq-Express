@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برق إكسبريس | Barq Express - للشحن السريع والحلول اللوجستية</title>
+    
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#132743',
+                            900: '#0B192C',
+                            950: '#07101D',
+                        },
+                        brand: {
+                            orange: '#FF6B00',
+                            orangeHover: '#E05E00',
+                            cyan: '#00D2D3',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(11, 25, 44, 0.08)',
+                        'glow': '0 0 25px rgba(255, 107, 0, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات إضافية للحركات الناعمة والمظهر الاحترافي -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* حركة الطفو للعناصر البصرية */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF6B00;
+        }
+
+        /* تأثير الظهور عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* خلفية هندسية خفيفة للـ Hero */
+        .hero-pattern {
+            background-color: #0B192C;
+            background-image: radial-gradient(rgba(0, 210, 211, 0.12) 1px, transparent 1px),
+                              radial-gradient(rgba(255, 107, 0, 0.08) 1px, #0B192C 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل العلوي الثابت (Navbar) ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- شعار الشركة (SVG مخصص + نص) -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-orange to-amber-500 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black text-white tracking-tight block leading-none">برق <span class="text-brand-orange">إكسبريس</span></span>
+                        <span class="text-[11px] font-semibold text-brand-cyan tracking-widest uppercase">BARQ EXPRESS</span>
+                    </div>
+                </a>
+
+                <!-- روابط الأقسام لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-200">
+                    <a href="#home" class="hover:text-brand-orange transition-colors py-2">الرئيسية</a>
+                    <a href="#tracking-section" class="hover:text-brand-orange transition-colors py-2">تتبع شحنتك</a>
+                    <a href="#services" class="hover:text-brand-orange transition-colors py-2">خدماتنا</a>
+                    <a href="#calculator" class="hover:text-brand-orange transition-colors py-2">حاسبة الأسعار</a>
+                    <a href="#why-us" class="hover:text-brand-orange transition-colors py-2">لماذا نحن</a>
+                    <a href="#footer" class="hover:text-brand-orange transition-colors py-2">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openOrderModal()" class="bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-glow transition-all duration-200 flex items-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>اطلب مندوب</span>
+                    </button>
+
+                    <!-- زر القائمة للهواتف -->
+                    <button id="mobile-menu-btn" aria-label="فتح القائمة" class="lg:hidden text-white p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الهاتف المنسدلة -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-white font-bold hover:bg-white/10 transition">الرئيسية</a>
+            <a href="#tracking-section" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-white font-bold hover:bg-white/10 transition">تتبع شحنتك</a>
+            <a href="#services" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-white font-bold hover:bg-white/10 transition">خدماتنا</a>
+            <a href="#calculator" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-white font-bold hover:bg-white/10 transition">حاسبة الأسعار</a>
+            <a href="#why-us" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-white font-bold hover:bg-white/10 transition">لماذا نحن</a>
+            <a href="#footer" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-white font-bold hover:bg-white/10 transition">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. القسم الرئيسي وأداة التتبع الفورية (Hero Section) ==================== -->
+    <section id="home" class="hero-pattern relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- إضاءات خلفية جمالية -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-brand-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- العمود الأيمن: النص وأداة التتبع -->
+                <div class="lg:col-span-7 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-cyan text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+                        <span>أسرع شبكة توصيل في المملكة بأكثر من 120 مدينة</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+                        شحناتك تصل بسرعة <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-orange to-amber-400">البرق</span>، وبأمان تام
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        نقدم حلول شحن وتوصيل ذكية للأفراد والمتاجر الإلكترونية مع تتبع لحظي، استلام فوري من باب منزلك، وتحصيل سريع للدفع عند الاستلام.
+                    </p>
+
+                    <!-- صندوق أداة تتبع الشحنة الفورية -->
+                    <div id="tracking-section" class="bg-white p-3 sm:p-4 rounded-2xl shadow-2xl max-w-2xl mx-auto lg:mx-0 border border-slate-100">
+                        <form id="tracking-form" class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-1">
+                                <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-400">
+                                    <i class="fa-solid fa-magnifying-glass-location text-lg"></i>
+                                </div>
+                                <input 
+                                    type="text" 
+                                    id="tracking-input" 
+                                    placeholder="أدخل رقم الشحنة (مثال: BRQ-1024 أو BRQ-8850)" 
+                                    class="w-full pr-12 pl-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-navy-900 font-bold placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition"
+                                    required
+                                >
+                            </div>
+                            <button type="submit" class="bg-navy-900 hover:bg-brand-orange text-white font-bold px-7 py-3.5 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shrink-0 shadow-md active:scale-95">
+                                <span>تتبع الآن</span>
+                                <i class="fa-solid fa-arrow-left text-sm"></i>
+                            </button>
+                        </form>
+
+                        <!-- أرقام تجريبية سريعة -->
+                        <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-slate-500">
+                            <span class="font-semibold">جرّب أرقاماً جاهزة:</span>
+                            <button type="button" onclick="quickTrack('BRQ-1024')" class="px-2.5 py-1 rounded-lg bg-orange-50 text-brand-orange font-bold hover:bg-brand-orange hover:text-white transition">BRQ-1024</button>
+                            <button type="button" onclick="quickTrack('BRQ-5590')" class="px-2.5 py-1 rounded-lg bg-cyan-50 text-teal-700 font-bold hover:bg-teal-600 hover:text-white transition">BRQ-5590</button>
+                            <button type="button" onclick="quickTrack('BRQ-9912')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-navy-900 hover:text-white transition">BRQ-9912</button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة نتيجة التتبع التفاعلية (مخفية افتراضياً وتظهر عند البحث) -->
+                    <div id="tracking-result-card" class="hidden mt-6 bg-white rounded-2xl p-5 sm:p-6 shadow-2xl border-r-4 border-brand-orange max-w-2xl mx-auto lg:mx-0 text-right transition-all duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 block">رقم بوليصة الشحن</span>
+                                <div class="flex items-center gap-2">
+                                    <h3 id="track-code-display" class="text-xl font-black text-navy-900 tracking-wider">BRQ-1024</h3>
+                                    <button onclick="copyTrackingCode()" title="نسخ الرقم" class="text-slate-400 hover:text-brand-orange p-1 transition">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span id="track-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-orange-100 text-brand-orange">
+                                    خرجت للتوصيل
+                                </span>
+                                <button onclick="closeTrackingCard()" class="text-slate-400 hover:text-slate-700 p-1">
+                                    <i class="fa-solid fa-xmark text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- تفاصيل المسار -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-4 bg-slate-50 p-3.5 rounded-xl text-xs">
+                            <div>
+                                <span class="text-slate-400 block">من مدينة</span>
+                                <span id="track-origin" class="font-bold text-navy-900 text-sm">الرياض</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">إلى مدينة</span>
+                                <span id="track-destination" class="font-bold text-navy-900 text-sm">جدة</span>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <span class="text-slate-400 block">موعد التسليم المتوقع</span>
+                                <span id="track-eta" class="font-bold text-emerald-600 text-sm">اليوم، 04:30 م</span>
+                            </div>
+                        </div>
+
+                        <!-- خط سير الشحنة خطوة بخطوة -->
+                        <div class="mt-5">
+                            <div class="grid grid-cols-4 gap-2 relative" id="tracking-steps-container">
+                                <!-- يتم توليد الخطوات ديناميكياً عبر JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: بطاقة بصرية تفاعلية ثلاثية الأبعاد -->
+                <div class="lg:col-span-5 hidden md:block">
+                    <div class="relative animate-float">
+                        <!-- البطاقة الرئيسية -->
+                        <div class="bg-gradient-to-br from-navy-800 to-navy-950 border border-white/15 rounded-3xl p-7 shadow-2xl relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-2xl">
+                                        <i class="fa-solid fa-box-open"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-white font-bold text-base">توصيل فائق السرعة</p>
+                                        <p class="text-slate-400 text-xs">تحديث مباشر عبر الأقمار الصناعية</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> نشط
+                                </span>
+                            </div>
+
+                            <!-- رسم توضيحي للمسار (SVG) -->
+                            <div class="bg-navy-900/80 rounded-2xl p-5 border border-white/5 mb-6">
+                                <div class="flex justify-between text-xs font-bold text-slate-300 mb-3">
+                                    <span><i class="fa-solid fa-location-dot text-brand-orange ml-1"></i> مستودع الرياض</span>
+                                    <span><i class="fa-solid fa-flag-checkered text-brand-cyan ml-1"></i> باب العميل - جدة</span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                                    <div class="h-full w-4/5 bg-gradient-to-l from-brand-orange to-brand-cyan rounded-full relative"></div>
+                                </div>
+                                <div class="flex justify-between items-center mt-4 text-xs">
+                                    <span class="text-slate-400">المندوب: <strong class="text-white">أحمد العتيبي</strong></span>
+                                    <span class="text-brand-cyan font-bold">وصل 85% من المسار</span>
+                                </div>
+                            </div>
+
+                            <!-- ميزات سريعة -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                                    <i class="fa-solid fa-shield-halved text-brand-cyan text-xl mb-2"></i>
+                                    <h4 class="text-white font-bold text-sm">تأمين شامل</h4>
+                                    <p class="text-slate-400 text-xs mt-0.5">حماية كاملة لجميع الطرود</p>
+                                </div>
+                                <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                                    <i class="fa-solid fa-hand-holding-dollar text-brand-orange text-xl mb-2"></i>
+                                    <h4 class="text-white font-bold text-sm">تحويل خلال 24 ساعة</h4>
+                                    <p class="text-slate-400 text-xs mt-0.5">لمبالغ الدفع عند الاستلام</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- شارة عائمة -->
+                        <div class="absolute -bottom-5 -right-5 bg-white text-navy-900 px-5 py-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-black text-lg">
+                                99%
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-semibold">نسبة التسليم في الموعد</p>
+                                <p class="text-sm font-black text-navy-900">موثوق من +4,500 متجر</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. قسم الخدمات (Services Section) ==================== -->
+    <section id="services" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-brand-orange font-extrabold text-sm tracking-wider uppercase bg-orange-50 px-4 py-1.5 rounded-full">خدماتنا اللوجستية</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-4 mb-4">حلول شحن مصممة لتنمو مع أعمالك</h2>
+                <p class="text-slate-600 text-base sm:text-lg">سواء كنت ترسل طرداً شخصياً أو تدير متجراً إلكترونياً بآلاف الطلبات يومياً، نوفر لك الخيار الأمثل.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- خدمة 1 -->
+                <div class="reveal group bg-slate-50 hover:bg-navy-900 rounded-3xl p-8 transition-all duration-300 border border-slate-100 hover:border-navy-800 hover:-translate-y-1.5 shadow-soft">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/15 text-brand-orange group-hover:bg-brand-orange group-hover:text-white flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-white mb-3 transition-colors">التوصيل في نفس اليوم</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed mb-5 transition-colors">
+                        استلام وتسليم الطرود داخل المدينة خلال أقل من 4 ساعات فقط عبر أسطولنا المنتشر في كافة الأحياء.
+                    </p>
+                    <button onclick="openOrderModal('express')" class="text-brand-orange font-bold text-sm flex items-center gap-2 group-hover:translate-x-[-4px] transition-transform">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- خدمة 2 -->
+                <div class="reveal group bg-slate-50 hover:bg-navy-900 rounded-3xl p-8 transition-all duration-300 border border-slate-100 hover:border-navy-800 hover:-translate-y-1.5 shadow-soft">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-teal-600 group-hover:bg-brand-cyan group-hover:text-navy-900 flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-white mb-3 transition-colors">الشحن السريع بين المدن</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed mb-5 transition-colors">
+                        ربط جوي وبري سريع بين أكثر من 120 مدينة ومحافظة في المملكة خلال 24 إلى 48 ساعة كحد أقصى.
+                    </p>
+                    <button onclick="openOrderModal('standard')" class="text-teal-600 group-hover:text-brand-cyan font-bold text-sm flex items-center gap-2 group-hover:translate-x-[-4px] transition-transform">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- خدمة 3 -->
+                <div class="reveal group bg-slate-50 hover:bg-navy-900 rounded-3xl p-8 transition-all duration-300 border border-slate-100 hover:border-navy-800 hover:-translate-y-1.5 shadow-soft">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-600 group-hover:bg-indigo-500 group-hover:text-white flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-white mb-3 transition-colors">حلول المتاجر الإلكترونية</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed mb-5 transition-colors">
+                        ربط برمجي (API) مباشر مع سلة، زد، شوبيفاي، وWooCommerce لإصدار البوليصات آلياً وإدارة المرتجعات.
+                    </p>
+                    <button onclick="openOrderModal('express')" class="text-indigo-600 group-hover:text-indigo-300 font-bold text-sm flex items-center gap-2 group-hover:translate-x-[-4px] transition-transform">
+                        <span>اربط متجرك</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- خدمة 4 -->
+                <div class="reveal group bg-slate-50 hover:bg-navy-900 rounded-3xl p-8 transition-all duration-300 border border-slate-100 hover:border-navy-800 hover:-translate-y-1.5 shadow-soft">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-600 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-snowflake"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-white mb-3 transition-colors">التوصيل المبرد والمجمد</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed mb-5 transition-colors">
+                        مركبات مجهزة بأحدث أنظمة التحكم الحراري لنقل الأغذية، الشوكولاتة، والمستحضرات الطبية بأعلى معايير الجودة.
+                    </p>
+                    <button onclick="openOrderModal('express')" class="text-sky-600 group-hover:text-sky-300 font-bold text-sm flex items-center gap-2 group-hover:translate-x-[-4px] transition-transform">
+                        <span>احجز شحنة مبردة</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- خدمة 5 -->
+                <div class="reveal group bg-slate-50 hover:bg-navy-900 rounded-3xl p-8 transition-all duration-300 border border-slate-100 hover:border-navy-800 hover:-translate-y-1.5 shadow-soft">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center text-2xl mb-6 transition-colors">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-white mb-3 transition-colors">الدفع عند الاستلام (COD)</h3>
+                    <p class="text-slate-600 group-hover:text-slate-300 text-sm leading-relaxed mb-5 transition-colors">
+                        تحصيل قيمة الطلبات نقداً أو عبر نقاط البيع (مدى/Apple Pay) وتحويل المستحقات لحسابك البنكي مرتين أسبوعياً.
+                    </p>
+                    <button onclick="openOrderModal('standard')" class="text-emerald-600 group-hover:text-emerald-300 font-bold text-sm flex items-center gap-2 group-hover:translate-x-[-4px] transition-transform">
+                        <span>اعرف المزيد</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- بطاقة ترويجية للتخزين -->
+                <div class="reveal bg-gradient-to-br from-brand-orange to-amber-600 rounded-3xl p-8 text-white flex flex-col justify-between shadow-glow">
+                    <div>
+                        <span class="px-3 py-1 bg-white/20 rounded-full text-xs font-bold">للمتاجر النشطة</span>
+                        <h3 class="text-2xl font-black mt-4 mb-3">التخزين والتغليف الذكي (Fulfillment)</h3>
+                        <p class="text-orange-50 text-sm leading-relaxed">
+                            نخزن منتجاتك في مستودعاتنا المكيفة، نغلفها بهوية متجرك، ونشحنها فور وصول الطلب تلقائياً!
+                        </p>
+                    </div>
+                    <button onclick="openOrderModal('express')" class="mt-6 w-full bg-navy-900 hover:bg-navy-950 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+                        <span>تحدث مع مستشار لوجستي</span>
+                        <i class="fa-solid fa-headset"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. حاسبة تكلفة الشحن التفاعلية (Shipping Cost Calculator) ==================== -->
+    <section id="calculator" class="py-20 lg:py-28 bg-slate-100/80 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-soft border border-slate-200/70 overflow-hidden reveal">
+                <div class="grid lg:grid-cols-12">
+                    
+                    <!-- نموذج الحاسبة -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12">
+                        <span class="text-brand-orange font-extrabold text-sm bg-orange-50 px-3.5 py-1 rounded-full">تسعير شفاف وفوري</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-3 mb-2">حاسبة تكلفة الشحن</h2>
+                        <p class="text-slate-500 text-sm mb-8">احسب تكلفة شحنتك بدقة في ثوانٍ بدون أي رسوم خفية.</p>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- مدينة الاستلام -->
+                            <div>
+                                <label for="calc-origin" class="block text-sm font-bold text-navy-900 mb-2">
+                                    <i class="fa-solid fa-circle-dot text-brand-orange ml-1"></i> مدينة الاستلام
+                                </label>
+                                <select id="calc-origin" onchange="calculateShippingCost()" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                                    <option value="الرياض">الرياض</option>
+                                    <option value="جدة">جدة</option>
+                                    <option value="الدمام">الدمام</option>
+                                    <option value="مكة المكرمة">مكة المكرمة</option>
+                                    <option value="المدينة المنورة">المدينة المنورة</option>
+                                    <option value="الخبر">الخبر</option>
+                                    <option value="أبها">أبها</option>
+                                    <option value="تبوك">تبوك</option>
+                                </select>
+                            </div>
+
+                            <!-- مدينة التسليم -->
+                            <div>
+                                <label for="calc-destination" class="block text-sm font-bold text-navy-900 mb-2">
+                                    <i class="fa-solid fa-location-dot text-teal-600 ml-1"></i> مدينة التسليم
+                                </label>
+                                <select id="calc-destination" onchange="calculateShippingCost()" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                                    <option value="جدة" selected>جدة</option>
+                                    <option value="الرياض">الرياض</option>
+                                    <option value="الدمام">الدمام</option>
+                                    <option value="مكة المكرمة">مكة المكرمة</option>
+                                    <option value="المدينة المنورة">المدينة المنورة</option>
+                                    <option value="الخبر">الخبر</option>
+                                    <option value="أبها">أبها</option>
+                                    <option value="تبوك">تبوك</option>
+                                </select>
+                            </div>
+
+                            <!-- الوزن بالكيلوغرام -->
+                            <div>
+                                <label for="calc-weight" class="block text-sm font-bold text-navy-900 mb-2">
+                                    <i class="fa-solid fa-weight-hanging text-slate-500 ml-1"></i> الوزن التقريبي (كجم)
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="calc-weight" value="2" min="0.5" max="100" step="0.5" oninput="calculateShippingCost()" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">كجم</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1">أول 5 كجم مشمولة بالسعر الأساسي (+2 ر.س لكل كجم إضافي)</p>
+                            </div>
+
+                            <!-- نوع الشحن -->
+                            <div>
+                                <label class="block text-sm font-bold text-navy-900 mb-2">
+                                    <i class="fa-solid fa-gauge-high text-brand-orange ml-1"></i> نوع الخدمة
+                                </label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="shipping-type" value="standard" checked onchange="calculateShippingCost()" class="peer sr-only">
+                                        <div class="p-3 text-center rounded-xl border-2 border-slate-200 peer-checked:border-brand-orange peer-checked:bg-orange-50/70 transition">
+                                            <span class="block text-sm font-extrabold text-navy-900">عادي</span>
+                                            <span class="block text-[11px] text-slate-500">24 - 48 ساعة</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="shipping-type" value="express" onchange="calculateShippingCost()" class="peer sr-only">
+                                        <div class="p-3 text-center rounded-xl border-2 border-slate-200 peer-checked:border-brand-orange peer-checked:bg-orange-50/70 transition">
+                                            <span class="block text-sm font-extrabold text-navy-900">برق السريع</span>
+                                            <span class="block text-[11px] text-brand-orange font-bold">نفس اليوم</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة ملخص التكلفة -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white p-6 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-brand-orange/20 rounded-full blur-2xl pointer-events-none"></div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between text-slate-400 text-xs font-bold pb-4 border-b border-white/10">
+                                <span>ملخص التسعيرة التقديرية</span>
+                                <span id="calc-route-badge" class="text-brand-cyan">شحن بين المدن</span>
+                            </div>
+
+                            <div class="my-8 text-center">
+                                <span class="text-slate-300 text-sm block mb-1">التكلفة الإجمالية شاملة الضريبة</span>
+                                <div class="flex items-baseline justify-center gap-2">
+                                    <span id="calc-total-price" class="text-5xl sm:text-6xl font-black text-white tracking-tight">28</span>
+                                    <span class="text-xl font-bold text-brand-orange">ر.س</span>
+                                </div>
+                                <p id="calc-delivery-estimate" class="text-xs text-brand-cyan mt-2 font-semibold">
+                                    <i class="fa-regular fa-clock ml-1"></i> مدة التوصيل المتوقعة: 24 - 48 ساعة
+                                </p>
+                            </div>
+
+                            <ul class="space-y-2.5 text-xs text-slate-300 bg-white/5 p-4 rounded-2xl border border-white/10">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> استلام مجاني من باب المرسل</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> إشعارات SMS وواتساب فورية للمستلم</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 3 محاولات تسليم مجانية</li>
+                            </ul>
+                        </div>
+
+                        <button onclick="transferCalcToOrder()" class="mt-8 w-full bg-brand-orange hover:bg-brand-orangeHover text-white font-extrabold py-4 rounded-xl shadow-glow transition flex items-center justify-center gap-2 active:scale-95">
+                            <span>اعتمد السعر واطلب الشحنة الآن</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. قسم "كيف نعمل" والإحصائيات (How It Works & Stats) ==================== -->
+    <section id="why-us" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- العنوان -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-teal-600 font-extrabold text-sm bg-cyan-50 px-4 py-1.5 rounded-full">سهولة وبساطة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-4 mb-3">كيف نعمل في برق إكسبريس؟</h2>
+                <p class="text-slate-600">ثلاث خطوات تفصل طردك عن الوصول إلى وجهته بأقصى سرعة.</p>
+            </div>
+
+            <!-- 3 خطوات -->
+            <div class="grid md:grid-cols-3 gap-8 mb-24 relative">
+                <!-- خط رابط في الشاشات الكبيرة -->
+                <div class="hidden md:block absolute top-14 right-1/6 left-1/6 h-0.5 border-t-2 border-dashed border-slate-200 z-0"></div>
+
+                <!-- الخطوة 1 -->
+                <div class="reveal relative z-10 text-center bg-white p-6">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-navy-900 text-white flex items-center justify-center text-3xl font-black shadow-xl mb-6 relative">
+                        <i class="fa-solid fa-mobile-screen-button text-brand-orange"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-brand-orange text-white text-sm font-black flex items-center justify-center border-4 border-white">1</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-2">اطلب الشحنة إلكترونياً</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">أدخل بيانات المرسل والمستلم عبر موقعنا أو تطبيقنا في أقل من دقيقة واحصل على رقم التتبع فوراً.</p>
+                </div>
+
+                <!-- الخطوة 2 -->
+                <div class="reveal relative z-10 text-center bg-white p-6">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-navy-900 text-white flex items-center justify-center text-3xl font-black shadow-xl mb-6 relative">
+                        <i class="fa-solid fa-truck-pickup text-brand-cyan"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-brand-orange text-white text-sm font-black flex items-center justify-center border-4 border-white">2</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-2">نصل إليك للاستلام</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">يتوجه أقرب مندوب لدينا إلى موقعك لاستلام الطرد وتغليفه ومسحه ضوئياً لبدء التتبع الحي.</p>
+                </div>
+
+                <!-- الخطوة 3 -->
+                <div class="reveal relative z-10 text-center bg-white p-6">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-navy-900 text-white flex items-center justify-center text-3xl font-black shadow-xl mb-6 relative">
+                        <i class="fa-solid fa-box-circle-check text-emerald-400"></i>
+                        <span class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-brand-orange text-white text-sm font-black flex items-center justify-center border-4 border-white">3</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-2">نوصلها بأمان وسرعة</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">نسلم الشحنة ليد العميل مع التحقق عبر رمز التأكيد (OTP) ونشعرك فوراً بإتمام التسليم.</p>
+                </div>
+            </div>
+
+            <!-- شريط الإحصائيات بالأرقام -->
+            <div class="reveal bg-gradient-to-l from-navy-950 via-navy-900 to-navy-800 rounded-3xl p-8 sm:p-12 text-white shadow-2xl">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div class="p-2">
+                        <div class="text-3xl sm:text-5xl font-black text-brand-orange mb-2">+2.5M</div>
+                        <div class="text-slate-300 text-sm font-bold">شحنة تم توصيلها بنجاح</div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-3xl sm:text-5xl font-black text-brand-cyan mb-2">99.2%</div>
+                        <div class="text-slate-300 text-sm font-bold">نسبة الالتزام بمواعيد التسليم</div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-3xl sm:text-5xl font-black text-white mb-2">+120</div>
+                        <div class="text-slate-300 text-sm font-bold">مدينة ومحافظة مغطاة</div>
+                    </div>
+                    <div class="p-2">
+                        <div class="text-3xl sm:text-5xl font-black text-emerald-400 mb-2">+4,500</div>
+                        <div class="text-slate-300 text-sm font-bold">متجر إلكتروني شريك</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. قسم التغطية الجغرافية وآراء العملاء ==================== -->
+    <section class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- التغطية الجغرافية -->
+            <div class="grid lg:grid-cols-12 gap-10 items-center mb-24 reveal">
+                <div class="lg:col-span-6">
+                    <span class="text-brand-orange font-extrabold text-sm bg-orange-50 px-3.5 py-1 rounded-full">انتشار واسع</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-navy-900 mt-3 mb-4">نغطي كافة مناطق المملكة العربية السعودية</h2>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        بفضل مراكز الفرز الآلية وأكثر من 45 مستودعاً إقليمياً، نضمن وصول شحناتك إلى المدن الرئيسية والقرى النائية بنفس الكفاءة والسرعة.
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 bg-white rounded-xl border border-slate-200 text-sm font-bold text-navy-900 shadow-sm"><i class="fa-solid fa-location-dot text-brand-orange ml-1.5"></i>المنطقة الوسطى (الرياض والقصيم)</span>
+                        <span class="px-4 py-2 bg-white rounded-xl border border-slate-200 text-sm font-bold text-navy-900 shadow-sm"><i class="fa-solid fa-location-dot text-brand-orange ml-1.5"></i>المنطقة الغربية (جدة ومكة والمدينة)</span>
+                        <span class="px-4 py-2 bg-white rounded-xl border border-slate-200 text-sm font-bold text-navy-900 shadow-sm"><i class="fa-solid fa-location-dot text-brand-orange ml-1.5"></i>المنطقة الشرقية (الدمام والخبر والأحساء)</span>
+                        <span class="px-4 py-2 bg-white rounded-xl border border-slate-200 text-sm font-bold text-navy-900 shadow-sm"><i class="fa-solid fa-location-dot text-brand-orange ml-1.5"></i>المنطقة الجنوبية والشمالية</span>
+                    </div>
+                </div>
+
+                <!-- بطاقة خريطة تفاعلية مصممة بـ SVG -->
+                <div class="lg:col-span-6">
+                    <div class="bg-navy-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-bold text-lg">شبكة مراكز الفرز الرئيسية</h3>
+                            <span class="text-xs text-brand-cyan font-bold"><i class="fa-solid fa-signal ml-1"></i> جميع المراكز تعمل</span>
+                        </div>
+                        <!-- رسم تخطيطي لشبكة المدن -->
+                        <svg viewBox="0 0 400 220" class="w-full h-auto bg-navy-950/70 rounded-2xl p-4 border border-white/10">
+                            <!-- خطوط الربط -->
+                            <line x1="210" y1="110" x2="90" y2="135" stroke="#FF6B00" stroke-width="2" stroke-dasharray="5,5" />
+                            <line x1="210" y1="110" x2="320" y2="85" stroke="#00D2D3" stroke-width="2" stroke-dasharray="5,5" />
+                            <line x1="210" y1="110" x2="115" y2="55" stroke="#00D2D3" stroke-width="1.5" stroke-dasharray="4,4" />
+                            <line x1="210" y1="110" x2="155" y2="180" stroke="#FF6B00" stroke-width="1.5" stroke-dasharray="4,4" />
+                            
+                            <!-- الرياض (المركز) -->
+                            <circle cx="210" cy="110" r="10" fill="#FF6B00" />
+                            <circle cx="210" cy="110" r="18" fill="none" stroke="#FF6B00" stroke-opacity="0.4" stroke-width="2" />
+                            <text x="210" y="92" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">الرياض (المركز الرئيسي)</text>
+
+                            <!-- جدة -->
+                            <circle cx="90" cy="135" r="7" fill="#00D2D3" />
+                            <text x="90" y="156" fill="#CBD5E1" font-size="11" font-weight="bold" text-anchor="middle">جدة ومكة</text>
+
+                            <!-- الدمام -->
+                            <circle cx="320" cy="85" r="7" fill="#00D2D3" />
+                            <text x="320" y="106" fill="#CBD5E1" font-size="11" font-weight="bold" text-anchor="middle">الدمام والخبر</text>
+
+                            <!-- تبوك والشمال -->
+                            <circle cx="115" cy="55" r="6" fill="#F59E0B" />
+                            <text x="115" y="42" fill="#CBD5E1" font-size="10" text-anchor="middle">تبوك والشمال</text>
+
+                            <!-- أبها والجنوب -->
+                            <circle cx="155" cy="180" r="6" fill="#F59E0B" />
+                            <text x="155" y="200" fill="#CBD5E1" font-size="10" text-anchor="middle">أبها والجنوب</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- آراء العملاء (شهادات أصحاب المتاجر الإلكترونية) -->
+            <div class="reveal">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-brand-orange font-extrabold text-sm bg-orange-50 px-4 py-1.5 rounded-full">قصص نجاح شركائنا</span>
+                    <h2 class="text-3xl font-black text-navy-900 mt-3">ماذا يقول أصحاب المتاجر الإلكترونية؟</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-7">
+                    <!-- شهادة 1 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-soft border border-slate-100">
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            "منذ انتقالنا إلى برق إكسبريس، انخفضت نسبة الطلبات المرتجعة لدينا بنسبة 40% بفضل سرعة التوصيل وتواصل المناديب الاحترافي مع عملائنا."
+                        </p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                            <div class="w-11 h-11 rounded-full bg-navy-900 text-white font-bold flex items-center justify-center">س</div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">سارة القحطاني</h4>
+                                <p class="text-xs text-slate-400">مؤسسة متجر لمسة للعطور</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شهادة 2 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-soft border border-slate-100">
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            "الربط مع متجرنا على منصة سلة استغرق 5 دقائق فقط، وتحويل مبالغ الدفع عند الاستلام يصلنا بانتظام ودقة متناهية. أفضل شريك لوجستي."
+                        </p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                            <div class="w-11 h-11 rounded-full bg-brand-orange text-white font-bold flex items-center justify-center">م</div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">م. محمد الدوسري</h4>
+                                <p class="text-xs text-slate-400">المدير التنفيذي لـ تك ستور</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شهادة 3 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-soft border border-slate-100">
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            "خدمة التوصيل في نفس اليوم داخل الرياض رفعت مبيعاتنا بشكل ملحوظ. العميل يطلب الصباح ويستلم طلبه العصر وكأنه اشترى من الفرع!"
+                        </p>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                            <div class="w-11 h-11 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center">ع</div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">عبدالله الشهري</h4>
+                                <p class="text-xs text-slate-400">مالك محمصة قمم للقهوة المختصة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 7. نافذة منبثقة لطلب شحنة جديدة وتوليد رقم تتبع فوري (Order Modal) ==================== -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-8 border border-slate-100 animate-[fadeIn_0.25s_ease-out]">
+            
+            <!-- زر الإغلاق -->
+            <button onclick="closeOrderModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- حالة النموذج -->
+            <div id="order-form-view">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black text-navy-900">اطلب مندوب شحن الآن</h3>
+                        <p class="text-xs text-slate-500">أدخل البيانات وسيتم إصدار بوليصة شحن ورقم تتبع فوري</p>
+                    </div>
+                </div>
+
+                <form id="new-shipment-form" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1.5">اسم المرسل *</label>
+                            <input type="text" id="sender-name" required placeholder="مثال: متجر الأناقة" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1.5">رقم جوال المرسل *</label>
+                            <input type="tel" id="sender-phone" required placeholder="05XXXXXXXX" pattern="^05[0-9]{8}$" title="يرجى إدخال رقم جوال سعودي صحيح يبدأ بـ 05 ويتكون من 10 أرقام" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1.5">مدينة الاستلام *</label>
+                            <select id="order-origin" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                                <option value="الرياض">الرياض</option>
+                                <option value="جدة">جدة</option>
+                                <option value="الدمام">الدمام</option>
+                                <option value="مكة المكرمة">مكة المكرمة</option>
+                                <option value="المدينة المنورة">المدينة المنورة</option>
+                                <option value="الخبر">الخبر</option>
+                                <option value="أبها">أبها</option>
+                                <option value="تبوك">تبوك</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1.5">مدينة التسليم *</label>
+                            <select id="order-destination" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                                <option value="جدة">جدة</option>
+                                <option value="الرياض">الرياض</option>
+                                <option value="الدمام">الدمام</option>
+                                <option value="مكة المكرمة">مكة المكرمة</option>
+                                <option value="المدينة المنورة">المدينة المنورة</option>
+                                <option value="الخبر">الخبر</option>
+                                <option value="أبها">أبها</option>
+                                <option value="تبوك">تبوك</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1.5">اسم المستلم *</label>
+                            <input type="text" id="receiver-name" required placeholder="الاسم الكامل للمستلم" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navy-900 mb-1.5">نوع الشحن *</label>
+                            <select id="order-type" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                                <option value="standard">شحن عادي (24 - 48 ساعة)</option>
+                                <option value="express">برق السريع (نفس اليوم)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-navy-900 mb-1.5">وصف محتوى الطرد والعنوان التفصيلي *</label>
+                        <input type="text" id="order-notes" required placeholder="مثال: حي الياسمين، شارع أنس بن مالك - إلكترونيات" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-orange">
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-white font-extrabold py-3.5 rounded-xl shadow-glow transition flex items-center justify-center gap-2 mt-2">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>تأكيد الطلب وإصدار رقم التتبع</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- حالة نجاح الطلب وعرض رقم التتبع الجديد -->
+            <div id="order-success-view" class="hidden text-center py-4">
+                <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto mb-5">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="text-2xl font-black text-navy-900 mb-2">تم إنشاء طلب الشحنة بنجاح!</h3>
+                <p class="text-slate-500 text-sm mb-6">تم إسناد الطلب لأقرب مندوب، ويمكنك الآن تتبع شحنتك مباشرة باستخدام الرقم أدناه:</p>
+                
+                <div class="bg-slate-50 border-2 border-dashed border-brand-orange rounded-2xl p-5 mb-6">
+                    <span class="text-xs font-bold text-slate-400 block mb-1">رقم التتبع الخاص بك</span>
+                    <div id="generated-tracking-number" class="text-3xl font-black text-navy-900 tracking-wider">BRQ-7421</div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="trackNewlyCreatedShipment()" class="flex-1 bg-navy-900 hover:bg-brand-orange text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-location"></i>
+                        <span>تتبع هذه الشحنة الآن</span>
+                    </button>
+                    <button onclick="resetOrderModal()" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold rounded-xl transition">
+                        طلب شحنة أخرى
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== 8. التذييل المتكامل (Footer) ==================== -->
+    <footer id="footer" class="bg-navy-950 text-slate-300 pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- نبذة عن الشركة -->
+                <div>
+                    <a href="#home" class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-black text-white">برق <span class="text-brand-orange">إكسبريس</span></span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        شركة سعودية رائدة في مجال الخدمات اللوجستية والتوصيل السريع، نبتكر حلولاً تقنية تجعل تجربة الشحن أسرع وأكثر موثوقية.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#footer" aria-label="تويتر إكس" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-orange text-white flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#footer" aria-label="إنستغرام" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-orange text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#footer" aria-label="لينكد إن" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-orange text-white flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#footer" aria-label="واتساب" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-emerald-600 text-white flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-5">روابط سريعة</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="hover:text-brand-orange transition">الرئيسية</a></li>
+                        <li><a href="#tracking-section" class="hover:text-brand-orange transition">تتبع شحنتك</a></li>
+                        <li><a href="#services" class="hover:text-brand-orange transition">خدماتنا اللوجستية</a></li>
+                        <li><a href="#calculator" class="hover:text-brand-orange transition">حاسبة أسعار الشحن</a></li>
+                        <li><button onclick="openOrderModal()" class="hover:text-brand-orange transition">طلب مندوب استلام</button></li>
+                    </ul>
+                </div>
+
+                <!-- معلومات التواصل -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-5">تواصل معنا</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-orange mt-1"></i>
+                            <span>طريق الملك فهد، حي العليا، الرياض 12214، المملكة العربية السعودية</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone-volume text-brand-cyan"></i>
+                            <span dir="ltr" class="font-bold text-white">9200 18890</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-orange"></i>
+                            <span>care@barqexpress.sa</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تحميل التطبيق -->
+                <div>
+                    <h4 class="text-white font-extrabold text-base mb-5">حمّل تطبيق برق إكسبريس</h4>
+                    <p class="text-xs text-slate-400 mb-4 leading-relaxed">أدر شحناتك، تواصل مع المندوب، واطلب التوصيل بلمسة واحدة من جوالك.</p>
+                    <div class="space-y-3">
+                        <button onclick="showToast('سيتم توجيهك إلى متجر App Store قريباً!')" class="w-full flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 rounded-xl transition text-right">
+                            <i class="fa-brands fa-apple text-2xl text-white"></i>
+                            <div>
+                                <span class="block text-[10px] text-slate-400">حمّله من</span>
+                                <span class="block text-sm font-bold text-white">App Store</span>
+                            </div>
+                        </button>
+                        <button onclick="showToast('سيتم توجيهك إلى متجر Google Play قريباً!')" class="w-full flex items-center gap-3 bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 rounded-xl transition text-right">
+                            <i class="fa-brands fa-google-play text-xl text-brand-cyan"></i>
+                            <div>
+                                <span class="block text-[10px] text-slate-400">احصل عليه من</span>
+                                <span class="block text-sm font-bold text-white">Google Play</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 شركة برق إكسبريس للخدمات اللوجستية. جميع الحقوق محفوظة.</p>
+                <div class="flex gap-5">
+                    <a href="#footer" class="hover:text-slate-300 transition">الشروط والأحكام</a>
+                    <a href="#footer" class="hover:text-slate-300 transition">سياسة الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق صغير (Toast Notification) بديل أنيق لـ alert -->
+    <div id="toast-notification" class="fixed bottom-6 left-6 z-50 hidden items-center gap-3 bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/15 transition-all duration-300">
+        <i class="fa-solid fa-circle-info text-brand-orange text-lg"></i>
+        <span id="toast-message" class="text-sm font-bold">تم نسخ رقم التتبع</span>
+    </div>
+
+    <!-- ==================== أكواد JavaScript التفاعلية ==================== -->
+    <script>
+        // 1. قاعدة بيانات افتراضية للشحنات (تتوسع تلقائياً عند إنشاء طلب جديد)
+        const shipmentsDatabase = {
+            'BRQ-1024': {
+                origin: 'الرياض',
+                destination: 'جدة',
+                statusText: 'خرجت للتوصيل',
+                badgeClass: 'bg-orange-100 text-brand-orange',
+                eta: 'اليوم، 04:30 م',
+                currentStep: 3 // 1: تم الاستلام، 2: في المستودع، 3: خرجت للتوصيل، 4: تم التسليم
+            },
+            'BRQ-5590': {
+                origin: 'الدمام',
+                destination: 'الرياض',
+                statusText: 'تم التسليم بنجاح',
+                badgeClass: 'bg-emerald-100 text-emerald-700',
+                eta: 'تم التسليم أمس 07:15 م',
+                currentStep: 4
+            },
+            'BRQ-9912': {
+                origin: 'جدة',
+                destination: 'أبها',
+                statusText: 'في مستودع الفرز',
+                badgeClass: 'bg-cyan-100 text-teal-700',
+                eta: 'غداً، 02:00 م',
+                currentStep: 2
+            }
+        };
+
+        let lastGeneratedCode = '';
+
+        // 2. القائمة المتجاوبة للهاتف
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 3. أداة تتبع الشحنات التفاعلية
+        const trackingForm = document.getElementById('tracking-form');
+        const trackingInput = document.getElementById('tracking-input');
+        const trackingResultCard = document.getElementById('tracking-result-card');
+
+        trackingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const rawCode = trackingInput.value.trim().toUpperCase();
+            if (!rawCode) return;
+            displayTrackingDetails(rawCode);
+        });
+
+        function quickTrack(code) {
+            trackingInput.value = code;
+            displayTrackingDetails(code);
+        }
+
+        function displayTrackingDetails(code) {
+            // إذا لم يكن الرقم موجوداً مسبقاً، نولّد له حالة ديناميكية واقعية حتى يتمكن المستخدم من تجربة أي رقم عشوائي
+            let shipment = shipmentsDatabase[code];
+            if (!shipment) {
+                const cities = ['الرياض', 'جدة', 'الدمام', 'مكة المكرمة', 'المدينة المنورة', 'الخبر'];
+                const hash = code.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                const originCity = cities[hash % cities.length];
+                const destCity = cities[(hash + 2) % cities.length];
+                const step = (hash % 4) + 1;
+                const statuses = [
+                    { text: 'تم الاستلام من المرسل', cls: 'bg-blue-100 text-blue-700', eta: 'خلال 24 - 48 ساعة' },
+                    { text: 'في مستودع الفرز', cls: 'bg-cyan-100 text-teal-700', eta: 'غداً، 03:00 م' },
+                    { text: 'خرجت للتوصيل مع المندوب', cls: 'bg-orange-100 text-brand-orange', eta: 'اليوم، 06:00 م' },
+                    { text: 'تم التسليم بنجاح', cls: 'bg-emerald-100 text-emerald-700', eta: 'تم التسليم' }
+                ];
+                shipment = {
+                    origin: originCity,
+                    destination: destCity,
+                    statusText: statuses[step - 1].text,
+                    badgeClass: statuses[step - 1].cls,
+                    eta: statuses[step - 1].eta,
+                    currentStep: step
+                };
+                shipmentsDatabase[code] = shipment;
+            }
+
+            // تعبئة البيانات في البطاقة
+            document.getElementById('track-code-display').textContent = code;
+            const badge = document.getElementById('track-status-badge');
+            badge.textContent = shipment.statusText;
+            badge.className = `px-3.5 py-1.5 rounded-full text-xs font-extrabold ${shipment.badgeClass}`;
+            
+            document.getElementById('track-origin').textContent = shipment.origin;
+            document.getElementById('track-destination').textContent = shipment.destination;
+            document.getElementById('track-eta').textContent = shipment.eta;
+
+            // بناء خطوات التتبع الأربع
+            const stepsMeta = [
+                { step: 1, title: 'تم الاستلام', icon: 'fa-box' },
+                { step: 2, title: 'في المستودع', icon: 'fa-warehouse' },
+                { step: 3, title: 'خرجت للتوصيل', icon: 'fa-truck-fast' },
+                { step: 4, title: 'تم التسليم', icon: 'fa-circle-check' }
+            ];
+
+            const stepsContainer = document.getElementById('tracking-steps-container');
+            stepsContainer.innerHTML = stepsMeta.map(item => {
+                const isCompleted = item.step <= shipment.currentStep;
+                const isCurrent = item.step === shipment.currentStep;
+                return `
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm mb-2 transition-all ${
+                            isCompleted 
+                            ? 'bg-brand-orange text-white shadow-md' 
+                            : 'bg-slate-100 text-slate-400'
+                        } ${isCurrent ? 'ring-4 ring-orange-100 scale-110' : ''}">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <span class="text-[11px] sm:text-xs font-bold ${isCompleted ? 'text-navy-900' : 'text-slate-400'}">
+                            ${item.title}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            trackingResultCard.classList.remove('hidden');
+        }
+
+        function closeTrackingCard() {
+            trackingResultCard.classList.add('hidden');
+        }
+
+        function copyTrackingCode() {
+            const code = document.getElementById('track-code-display').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`تم نسخ رقم الشحنة: ${code}`);
+        }
+
+        // 4. حاسبة تكلفة الشحن التفاعلية بالريال السعودي
+        function calculateShippingCost() {
+            const origin = document.getElementById('calc-origin').value;
+            const destination = document.getElementById('calc-destination').value;
+            let weight = parseFloat(document.getElementById('calc-weight').value);
+            if (isNaN(weight) || weight < 0.5) weight = 0.5;
+
+            const shippingType = document.querySelector('input[name="shipping-type"]:checked').value;
+            const isSameCity = (origin === destination);
+
+            // التسعيرة الأساسية
+            let basePrice = isSameCity ? 18 : 28;
+            if (shippingType === 'express') {
+                basePrice += isSameCity ? 12 : 22;
+            }
+
+            // رسوم الوزن الإضافي فوق 5 كجم
+            let extraWeightCost = 0;
+            if (weight > 5) {
+                extraWeightCost = Math.ceil(weight - 5) * 2;
+            }
+
+            const total = basePrice + extraWeightCost;
+
+            // تحديث الواجهة
+            document.getElementById('calc-total-price').textContent = total;
+            document.getElementById('calc-route-badge').textContent = isSameCity ? `داخل مدينة ${origin}` : `من ${origin} إلى ${destination}`;
+            
+            const estimateEl = document.getElementById('calc-delivery-estimate');
+            if (shippingType === 'express') {
+                estimateEl.innerHTML = `<i class="fa-solid fa-bolt ml-1 text-brand-orange"></i> مدة التوصيل: ${isSameCity ? 'خلال 4 ساعات (نفس اليوم)' : 'خلال 24 ساعة كحد أقصى'}`;
+            } else {
+                estimateEl.innerHTML = `<i class="fa-regular fa-clock ml-1"></i> مدة التوصيل: ${isSameCity ? 'خلال 24 ساعة' : '24 - 48 ساعة عمل'}`;
+            }
+        }
+
+        // نقل بيانات الحاسبة مباشرة إلى نموذج طلب الشحنة
+        function transferCalcToOrder() {
+            const origin = document.getElementById('calc-origin').value;
+            const destination = document.getElementById('calc-destination').value;
+            const shippingType = document.querySelector('input[name="shipping-type"]:checked').value;
+
+            openOrderModal(shippingType);
+            document.getElementById('order-origin').value = origin;
+            document.getElementById('order-destination').value = destination;
+        }
+
+        // 5. إدارة النافذة المنبثقة لطلب شحنة جديدة وتوليد رقم تتبع فوري
+        const orderModal = document.getElementById('order-modal');
+        const orderFormView = document.getElementById('order-form-view');
+        const orderSuccessView = document.getElementById('order-success-view');
+        const newShipmentForm = document.getElementById('new-shipment-form');
+
+        function openOrderModal(defaultType = 'standard') {
+            resetOrderModal();
+            if (defaultType) {
+                document.getElementById('order-type').value = defaultType;
+            }
+            orderModal.classList.remove('hidden');
+            orderModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            orderModal.classList.add('hidden');
+            orderModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function resetOrderModal() {
+            newShipmentForm.reset();
+            orderFormView.classList.remove('hidden');
+            orderSuccessView.classList.add('hidden');
+        }
+
+        // إغلاق النافذة عند الضغط خارجها
+        orderModal.addEventListener('click', function(e) {
+            if (e.target === orderModal) {
+                closeOrderModal();
+            }
+        });
+
+        newShipmentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const origin = document.getElementById('order-origin').value;
+            const destination = document.getElementById('order-destination').value;
+            const type = document.getElementById('order-type').value;
+
+            // توليد رقم تتبع فريد
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            lastGeneratedCode = `BRQ-${randomNum}`;
+
+            // حفظ الشحنة الجديدة في قاعدة البيانات الفورية
+            shipmentsDatabase[lastGeneratedCode] = {
+                origin: origin,
+                destination: destination,
+                statusText: 'تم الاستلام - بانتظار تحرك المندوب',
+                badgeClass: 'bg-blue-100 text-blue-700',
+                eta: type === 'express' ? 'اليوم خلال 4 ساعات' : 'غداً بإذن الله',
+                currentStep: 1
+            };
+
+            // عرض شاشة النجاح
+            document.getElementById('generated-tracking-number').textContent = lastGeneratedCode;
+            orderFormView.classList.add('hidden');
+            orderSuccessView.classList.remove('hidden');
+        });
+
+        function trackNewlyCreatedShipment() {
+            closeOrderModal();
+            const trackingSection = document.getElementById('tracking-section');
+            trackingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+                quickTrack(lastGeneratedCode);
+            }, 400);
+        }
+
+        // 6. إشعار Toast أنيق
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // 7. تأثيرات الظهور عند التمرير (Scroll Reveal)
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', () => {
+            calculateShippingCost();
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
